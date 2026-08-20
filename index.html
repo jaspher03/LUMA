@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LUMA — Light up your everyday</title>
+<meta name="description" content="LUMA is a modern shop for headsets, phones, watches and computer parts.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+<div class="glow-cursor" id="glowCursor" aria-hidden="true"></div>
+
+<header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a href="#home" class="brand">
+      <span class="brand-mark"><i class="fa-solid fa-bolt"></i></span>
+      <span class="brand-name">LUMA</span>
+    </a>
+
+    <nav class="main-nav" id="mainNav">
+      <a href="#home">Home</a>
+      <a href="#shop">Shop</a>
+      <a href="#about">About</a>
+      <a href="#contacts">Contact</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="icon-btn" id="cartToggle" aria-label="Open cart">
+        <i class="fa-solid fa-bag-shopping"></i>
+        <span class="cart-badge" id="cartCount">0</span>
+      </button>
+      <button class="icon-btn nav-toggle" id="navToggle" aria-label="Open menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <p class="eyebrow"><i class="fa-solid fa-sparkles"></i> Up to 50% off this week</p>
+      <h1>Everyday tech,<br><em>lit up right.</em></h1>
+      <p class="hero-copy">Headsets, phones, watches and parts — curated for people who notice good design. Free shipping over $50.</p>
+      <div class="hero-actions">
+        <a href="#shop" class="btn btn-primary">Shop the drop <i class="fa-solid fa-arrow-right"></i></a>
+        <a href="#about" class="btn btn-ghost">Our story</a>
+      </div>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <div class="orbit-ring"></div>
+      <div class="floating-card card-1"><i class="fa-solid fa-headphones-simple"></i></div>
+      <div class="floating-card card-2"><i class="fa-solid fa-mobile-screen-button"></i></div>
+      <div class="floating-card card-3"><i class="fa-solid fa-clock"></i></div>
+    </div>
+  </section>
+
+  <section class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>NEW ARRIVALS</span><span>·</span><span>FREE SHIPPING $50+</span><span>·</span>
+      <span>30-DAY RETURNS</span><span>·</span><span>MEMBER REWARDS</span><span>·</span>
+      <span>NEW ARRIVALS</span><span>·</span><span>FREE SHIPPING $50+</span><span>·</span>
+      <span>30-DAY RETURNS</span><span>·</span><span>MEMBER REWARDS</span><span>·</span>
+    </div>
+  </section>
+
+  <section class="featured">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Featured</p>
+        <h2>Picked for you</h2>
+      </div>
+      <div class="slider-controls">
+        <button class="circle-btn" id="prevBtn" aria-label="Previous products"><i class="fa-solid fa-chevron-left"></i></button>
+        <button class="circle-btn" id="nextBtn" aria-label="Next products"><i class="fa-solid fa-chevron-right"></i></button>
+      </div>
+    </div>
+    <div class="slider-window">
+      <div class="slider-track" id="featuredTrack"></div>
+    </div>
+  </section>
+
+  <section class="shop" id="shop">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Full catalog</p>
+        <h2>Shop everything</h2>
+      </div>
+      <div class="search-field">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" id="searchInput" placeholder="Search products…" autocomplete="off">
+      </div>
+    </div>
+
+    <div class="shop-layout">
+      <aside class="category-rail" id="categoryRail">
+        <button class="chip active" data-category="all">All</button>
+        <button class="chip" data-category="headsets"><i class="fa-solid fa-headphones-simple"></i> Headsets</button>
+        <button class="chip" data-category="phones"><i class="fa-solid fa-mobile-screen-button"></i> Phones</button>
+        <button class="chip" data-category="watches"><i class="fa-solid fa-clock"></i> Watches</button>
+        <button class="chip" data-category="computer-parts"><i class="fa-solid fa-keyboard"></i> Computer Parts</button>
+      </aside>
+
+      <div class="product-grid" id="productGrid"></div>
+    </div>
+    <p class="empty-state" id="emptyState" hidden>No products match your search. Try a different term.</p>
+  </section>
+
+  <section class="about" id="about">
+    <div class="about-inner">
+      <p class="eyebrow">About LUMA</p>
+      <h2>Small store, sharp taste.</h2>
+      <p>LUMA started as a shelf of gear we actually wanted to own — now it's a shop for people who'd rather buy five great things than fifty forgettable ones. Every product on this page is picked for how it looks, feels, and lasts.</p>
+      <p>Browse by category, search for what you need, and check out in under a minute. That's the whole promise.</p>
+      <div class="about-stats">
+        <div><strong>4.9</strong><span>Avg. rating</span></div>
+        <div><strong>24h</strong><span>Dispatch time</span></div>
+        <div><strong>30d</strong><span>Easy returns</span></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" id="contacts">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="brand-mark"><i class="fa-solid fa-bolt"></i></span>
+      <h2>LUMA</h2>
+      <p>Great products at fair prices, all in one bright little corner of the internet.</p>
+    </div>
+    <div class="footer-col">
+      <h3>Contact</h3>
+      <p><i class="fa-solid fa-location-dot"></i> Davao City, Philippines</p>
+      <p><i class="fa-solid fa-phone"></i> +63 900 000 0000</p>
+      <p><i class="fa-solid fa-envelope"></i> hello@luma.shop</p>
+    </div>
+    <div class="footer-col">
+      <h3>Follow</h3>
+      <p><a href="#"><i class="fa-brands fa-facebook"></i> Facebook</a></p>
+      <p><a href="#"><i class="fa-brands fa-instagram"></i> Instagram</a></p>
+      <p><a href="#"><i class="fa-brands fa-tiktok"></i> TikTok</a></p>
+    </div>
+  </div>
+  <div class="footer-bottom">© <span id="year"></span> LUMA. All rights reserved.</div>
+</footer>
+
+<!-- Cart drawer -->
+<div class="overlay" id="overlay"></div>
+<aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart">
+  <div class="cart-header">
+    <h2>Your Cart</h2>
+    <button class="icon-btn" id="cartClose" aria-label="Close cart"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <p class="empty-cart">Your cart is empty.</p>
+  </div>
+  <div class="cart-footer">
+    <div class="cart-total-row"><span>Total</span><strong>$<span id="cartTotal">0.00</span></strong></div>
+    <button class="btn btn-primary btn-block" id="checkoutBtn">Checkout</button>
+  </div>
+</aside>
+
+<div class="toast" id="toast">
+  <i class="fa-solid fa-circle-check"></i>
+  <div><strong id="toastTitle">Added to cart</strong><p id="toastBody"></p></div>
+</div>
+
+<script src="index.js"></script>
+</body>
+</html>
